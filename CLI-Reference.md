@@ -32,19 +32,5 @@ Currently, since CloudFormation will create many resources including IAM roles, 
 Anyway, it's a good idea to restrict access only to resources you are going to deploy. You may want to `Deny`: `ec2:*`, `rds:*`, `s3:Delete*` etc.
 As a safety check, `dawson` automatically attaches a [StackPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html) to prevent S3 Buckets and DynamoDB tables from being deleted or replaced, unless the `--danger-delete-storage` CLI option is specified. (broken, see [#4](https://github.com/lusentis/dawson/issues/4))
 
-~~In addition to specific resources' permissions, `dawson`'s CLI commands requires access to:
-* S3
-  * PutObject (to `Assets` bucket)
-* CloudFormation
-  * CreateStack
-  * CreateChangeSet
-  * DescribeChangeSet
-  * ExecuteChangeSet
-  * DescribeStacks
-  * DescribeStackResources
-  * SetStackPolicy
-* CloudWatch Logs
-  * FilterLogEvents~~
-
-We'll publish a reference IAM Policy for dawson CLI in the next weeks.
+**We'll publish a reference IAM Policy for dawson CLI in the next weeks.**
   
