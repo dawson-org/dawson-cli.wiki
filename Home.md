@@ -1,7 +1,9 @@
 
 ## Guides
 * [Getting Started](./GETTINGSTARTED.md)
-* [Examples](../example)
+* Examples
+  * [Basic](../example)
+  * [URL Shortener](https://github.com/dawson-org/dawson-example-urlshortener)
 * [Troubleshooting](./TROUBLESHOOTING.md)
 
 ## Documentation
