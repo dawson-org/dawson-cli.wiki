@@ -1,11 +1,12 @@
 
 ## Guides
-* [Getting Started](./GETTINGSTARTED.md)
+* [Getting Started](../Getting-Started)
 * Examples
   * [Basic](../example)
   * [URL Shortener](https://github.com/dawson-org/dawson-example-urlshortener)
-* [Troubleshooting](./TROUBLESHOOTING.md)
+* [Troubleshooting](./Throubleshooting)
 
 ## Documentation
-* [CLI Reference](./CLI.md)
-* [API Documentation & Function Reference](./API.md)
+* [App Configuration](../App-Configuration)
+* [CLI Reference](../CLI-Reference)
+* [API Documentation & Function Reference](../Function-Definition)
