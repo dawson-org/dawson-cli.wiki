@@ -28,11 +28,15 @@ Additionally, you need a `.babelrc` file, with at least the `transform-runtime` 
   ]
 }
 ```
-
-
-### 1. Code
-
+### 1. Configuration
 Create a `package.json` and set, at least, the `name` field.
+```json
+{
+  "name": "hello-world-api"
+}
+```
+
+### 2. Code
 
 Create an ```api.js``` file and export the functions to deploy.  
 Each function *must* have an ```api``` property with at least a ```path```.  
@@ -45,12 +49,12 @@ export function index(params) {
   return '<html><body>You are awesome!</body></html>';
 }
 index.api = {
-  path: 'hello', // no leading slash
+  path: 'hello' // no leading slash
 };
 ```
 
 
-### 2. Deploy
+### 3. Deploy
 
 Export ```AWS_ACCESS_KEY_ID```, ```AWS_SECRET_ACCESS_KEY``` (or `AWS_PROFILE`) and ```AWS_REGION``` (see [CLI docs](/docs/CLI.md)), then, from your project root:
 
@@ -62,7 +66,7 @@ $ dawson deploy
 After invoking your functions, you can inspect the execution logs using `$ dawson log -f index`.
 You must allow a couple of minutes after the first execution, to allow the Log Group to be created.
 
-### 3. Enjoy!
+### 4. Enjoy!
 ![indexFunction](http://i.imgur.com/fJd3rHC.png)
 
 Now, learn more from `$ dawson --help` and the [Documentation](./README.md).
