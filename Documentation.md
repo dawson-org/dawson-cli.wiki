@@ -7,4 +7,4 @@
   * [Function Configuration](./Function-Configuration)
   * [Function Signature](./Function-Parameters)
 * Advanced Topics
-  * [Customizing a dawson template](./Adding-custom-resources)
+  * [Adding custom resources](./Adding-custom-resources)
