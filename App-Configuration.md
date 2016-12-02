@@ -52,5 +52,5 @@ Optionally, you can define a `dawson` property, as an object with the following 
   * if `"api"` (typically for pure APIs or Server-Rendered pages), all requests are forwarded to your APIs, except requests starting with `/assets` which are served using the S3 Assets Bucket contents.
 
   When forwarding requests to the S3 Assets Bucket, the `/assets` prefix will not be stripped: you need to have an `assets` folder at top level in your bucket. At the opposite, when forwarding requests to your API, the `/prod` prefix will be stripped (because it references API Gateway's Stage).  
-  On startup, the development proxy prints these mappings so you can check that you've configured it properly.
+  On startup, the development proxy prints these mappings so you can check that you've properly configured everything.
 
