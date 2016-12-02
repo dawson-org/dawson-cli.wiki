@@ -3,7 +3,7 @@
 App Configuration
 =================
 
-You can configure your app's in your `package.json` as described in this page.
+You can configure your app using the `package.json` file as described in this page.
 
 ```js
 "name": "app-name", // required and unique in an AWS Account
