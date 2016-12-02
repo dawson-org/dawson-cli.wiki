@@ -15,9 +15,7 @@ You can use `dawson` to build and deploy backend code and infrastructure for **s
 #### Documentation
 * [Introduction](#introduction)
 * [Architecture](#architecture)
-* [App Configuration](./App-Configuration)
-* [CLI Reference](./CLI-Reference)
-* [API Documentation & Function Reference](./Function-Definition)
+* [API Documentation](./Documentation)
 
 ## Introduction
 `dawson` lets you to deploy your Node.js apps on Amazon Web Services. It requires **no boilerplate**: no `init` command, no configuration files. Just write your functions and `deploy`!
