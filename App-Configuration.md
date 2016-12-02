@@ -28,24 +28,28 @@ Optionally, you can define a `dawson` property, as an object with the following 
 * **pre-deploy** (string): a command to execute before starting the deployment. If command exits with status <> 0, the deployment is aborted.
 * **post-deploy** (string): a command to run after the deployment has been successfully completed.
 * **ignore** (list of strings): a list of partial paths to ignore when compiling, when zipping the bundle and when watching files for changes. **Do not** specify `node_modules` here, it is already ignored as needed. Paths should be relative to the project root.
-* **cloudfront** (object: string -> string|boolean, defaults to `{}`): an object which maps app stages to domain names, e.g.:
+* **cloudfront** (object: string -> string|boolean, defaults to `{}`): an object which maps app stages to domain names.  
+  Please keep in mind that updating/creating/deleting CloudFront distributions will take approximately 20 minutes.  
+  *Example:*
   ```json
 { "default": "myapp123.com", "test": true, "dev": false }
   ```
   * If `false`, no CloudFront Distribution will be created for that stage.  
-  * If `"string"`, a CloudFront Distribution will be created and `"string"` will be set as an [Alias (CNAME)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html).  
-  * If `true` (**default** for stages not specified here), a CloudFront Distribution will ben created, without any Alias (CNAME).  
-*Please note that updating/creating/deleting CloudFront distributions will take approximately 20 minutes.*  
-*Please note that the CNAME must be globally unique in AWS. If the CNAME specified here is already in use, the deployment will fail.*
- 
+  * If `"string"` (a valid domain name), a CloudFront Distribution will be created and `"string"` will be set as an [Alias (CNAME)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html). The Alias that you specify must be globally unique in AWS. If the CNAME specified here is already in use, the deployment will fail.
+  * If `true` (the predefined behaviour for stages not specified here), a CloudFront Distribution will be created, without any Alias (CNAME).  
+
+
 * **route53** (object: string -> string, defaults to `{}`): an object which maps app stages to Route53 Hosted Zone IDs, e.g.:
   ```json
 { "default": "Z187MLBSXQKXXX" }
   ```
   If an Hosted Zone ID is specified, the record corresponding to the CloudFront Alias (CNAME) is created (as an `A` `ALIAS` to the CloudFront distribution).  
-  *Please note that the Route53 Hosted Zone must be an Alias' ancestor.*.
+  *Please note that the Route53 Hosted Zone must be an Alias' ancestor.*
 
-* **cloudfrontRootOrigin** (either `assets` or `api`, defaults to `api`):
-  * if "assets", use S3 assets (uploaded via `$ dawson upload-assets`) as [Default Cache Behaviour](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesCacheBehavior), i.e.: serve the root directory from S3, useful for Single Page Apps. Requests starting with `/prod` are forwarded to API Gateway.
-  * if "api", use your API as Default Cache Behaviour. Requests starting with `/assets` are forwarded to S3 assets bucket.
+* **cloudfrontRootOrigin** (either `"assets"` or `"api"`, defaults to `"api"`):  
+  This option controls the [behaviour](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesCacheBehavior) of the CloudFront distribution and the development proxy.
+  * if `"assets"` (typically for Single Page Apps), all requests are served using the S3 Assets Bucket contents, except requests starting with `/prod` which are forwarded to your APIs.
+  * if `"api"` (typically for pure APIs or Server-Rendered pages), all requests are be forwarded to your APIs, except requests starting with `/assets` which are served using the S3 Assets Bucket contents.
+
+  When forwarding requests to the S3 Assets Bucket, the `/assets` prefix will not be stripped: you need to have an `assets` folder at top level in your bucket. At the opposite, when forwarding requests to your API, the `/prod` prefix will be stripped (because it references API Gateway's Stage). 
 
