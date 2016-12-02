@@ -1,4 +1,4 @@
-**Version: v0.6.2**  
+**Version: v0.6.4**  
 
 `package.json` fields
 =====================
@@ -8,8 +8,8 @@ You must set the **`name`** field in your `package.json`; this `name` will be us
 Optionally, you can define a `dawson` property, as follows:
 
 * **pre-deploy** (string): a command to execute before starting the deployment. If command exits with status <> 0, the deployment is aborted.
-* **post-deploy** (string): a command to run after the deployment has been succesfully completed.
-* **zipIgnore** (list of strings): a list of partial paths to ignore when compiling (`babel --ignore`) and when zipping the bundle. **Do not** specify `node_modules` here. 
+* **post-deploy** (string): a command to run after the deployment has been successfully completed.
+* **ignore** (list of strings): a list of partial paths to ignore when compiling, when zipping the bundle and when watching files for changes. **Do not** specify `node_modules` here, it is already ignored as needed. Paths should be relative to the project root.
 * **cloudfront** (object: string -> string|boolean, defaults to `{}`): an object which maps app stages to domain names, e.g.:
   ```json
 { "default": "myapp123.com", "test": true, "dev": false }
@@ -34,7 +34,7 @@ Optionally, you can define a `dawson` property, as follows:
 ##### Example
 ```js
 "dawson": {
-  "zipIgnore": [
+  "ignore": [
     "frontend"
   ],
   "route53": {
