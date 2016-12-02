@@ -1,11 +1,29 @@
 **Version: v0.6.4**  
 
-`package.json` fields
-=====================
+`package.json`
+==============
 
-You must set the **`name`** field in your `package.json`; this `name` will be used as a prefix for all the `CloudFormation` stacks and must be unique in a given AWS account.
+```js
+"name": "app-name", // required and unique in an AWS Account
+"dependencies": { /* ... */ },
+"devDependencies": { /* ... */ },
+"dawson": {
+  "ignore": [
+    "frontend"
+  ],
+  "route53": {
+    "default": "Z187MLBSXQKXXX"
+  },
+  "cloudfront": {
+    "default": true
+  },
+  "cloudfrontRootOrigin": "api"
+},
+```
 
-Optionally, you can define a `dawson` property, as follows:
+You must set at least the **`name`** field in your `package.json`; this `name` will be used as a prefix for all the `CloudFormation` stacks and must be unique in a given AWS account. It's not possible to change the `name` after you have deployed your app.
+
+Optionally, you can define a `dawson` property, as an object with the following properties:
 
 * **pre-deploy** (string): a command to execute before starting the deployment. If command exits with status <> 0, the deployment is aborted.
 * **post-deploy** (string): a command to run after the deployment has been successfully completed.
@@ -31,18 +49,3 @@ Optionally, you can define a `dawson` property, as follows:
   * if "assets", use S3 assets (uploaded via `$ dawson upload-assets`) as [Default Cache Behaviour](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesCacheBehavior), i.e.: serve the root directory from S3, useful for Single Page Apps. Requests starting with `/prod` are forwarded to API Gateway.
   * if "api", use your API as Default Cache Behaviour. Requests starting with `/assets` are forwarded to S3 assets bucket.
 
-##### Example
-```js
-"dawson": {
-  "ignore": [
-    "frontend"
-  ],
-  "route53": {
-    "default": "Z187MLBSXQKXXX"
-  },
-  "cloudfront": {
-    "default": true
-  },
-  "cloudfrontRootOrigin": "api"
-},
-```
