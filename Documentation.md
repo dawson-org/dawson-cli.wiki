@@ -5,7 +5,7 @@
 * Function
   
   * [Function Definition](./Function-Definition)
-  * [Function Signature](./Function-Signature)
+  * [Function Signature](./Function-Parameters)
   * [Function Configuration](./Function-Configuration)
 * Advanced
   * [Customizing a dawson template](./Customizing-Dawson-Template)
