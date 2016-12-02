@@ -25,7 +25,7 @@ foo.api = {
 ```
 
 ### `path`
-**Required**: yes | **Type**: `string`/`boolean` | **Default**: - 
+**Required**: yes | **Type**: `string`/`boolean` | **Default**: -   
 **Use for**: Setting HTTP path 
 
 The HTTP path to this function, without leading and trailing slashes.  
