@@ -1,6 +1,7 @@
+**Version: v0.6.2**  
 
-Lambda function signature
-=========================
+
+# Lambda function signature
 
 Your function should have this signature: `function (event, context) {}`
 
