@@ -49,7 +49,8 @@ Optionally, you can define a `dawson` property, as an object with the following 
 * **cloudfrontRootOrigin** (either `"assets"` or `"api"`, defaults to `"api"`):  
   This option controls the [behaviour](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesCacheBehavior) of the CloudFront distribution and the development proxy.
   * if `"assets"` (typically for Single Page Apps), all requests are served using the S3 Assets Bucket contents, except requests starting with `/prod` which are forwarded to your APIs.
-  * if `"api"` (typically for pure APIs or Server-Rendered pages), all requests are be forwarded to your APIs, except requests starting with `/assets` which are served using the S3 Assets Bucket contents.
+  * if `"api"` (typically for pure APIs or Server-Rendered pages), all requests are forwarded to your APIs, except requests starting with `/assets` which are served using the S3 Assets Bucket contents.
 
-  When forwarding requests to the S3 Assets Bucket, the `/assets` prefix will not be stripped: you need to have an `assets` folder at top level in your bucket. At the opposite, when forwarding requests to your API, the `/prod` prefix will be stripped (because it references API Gateway's Stage). 
+  When forwarding requests to the S3 Assets Bucket, the `/assets` prefix will not be stripped: you need to have an `assets` folder at top level in your bucket. At the opposite, when forwarding requests to your API, the `/prod` prefix will be stripped (because it references API Gateway's Stage).  
+  On startup, the development proxy prints these mappings so you can check that you've configured it properly.
 
