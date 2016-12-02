@@ -1,3 +1,4 @@
+**Version: v0.6.2**  
 
 # CLI Reference
 
