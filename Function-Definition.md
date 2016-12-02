@@ -5,7 +5,7 @@ You must have an `api.js` file in the folder where you will run `dawson`. This f
 
 - [Basic Function](#basic-function)
 - [Async Function](#async-function)
-- [Returning JSON](#returing-json)
+- [Returning JSON](#returning-json)
 - [Using async/await](#using-async/await)
 
 ## Basic function
