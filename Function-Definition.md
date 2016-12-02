@@ -1,3 +1,5 @@
+**Version: v0.6.2**  
+
 # Definition of Lambda functions in `api.js`
 
 You must have an `api.js` file in the folder where you will run `dawson`. This file may use ES2017 and must, at least, export a function.
