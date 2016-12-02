@@ -1,11 +1,10 @@
 **Version: v0.6.2**  
 
 ## Table of Contents
-* App Configuration in [`package.json`](./PACKAGEJSON-FIELDS.md)
-* Function
-  
+* [App Configuration](./PACKAGEJSON-FIELDS.md) (`package.json`)
+* Functions
   * [Function Definition](./Function-Definition)
-  * [Function Signature](./Function-Parameters)
   * [Function Configuration](./Function-Configuration)
-* Advanced
+  * [Function Signature](./Function-Parameters)
+* Advanced Topics
   * [Customizing a dawson template](./Customizing-Dawson-Template)
