@@ -24,8 +24,9 @@ foo.api = {
 };
 ```
 
-### Setting HTTP path (`path`) - required
+### `path`
 **Required**: yes | **Type**: `string`/`boolean` | **Default**: - 
+**Use for**: Setting HTTP path 
 
 The HTTP path to this function, without leading and trailing slashes.  
 The path must be unique in your whole app. You may use path parameters placeholder, as in API Gateway, by sorrounding a parameter name with `{}`).  
