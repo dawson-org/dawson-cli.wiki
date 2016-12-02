@@ -14,4 +14,5 @@ You can use `dawson` to build and deploy backend code and infrastructure for **s
 
 #### Documentation
 * [API Documentation](./Documentation)
+* [CLI Reference](./CLI-Reference)
 
