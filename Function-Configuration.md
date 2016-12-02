@@ -1,7 +1,4 @@
 
-Function Configuration
-======================
-
 Each function exported by the top-level `api.js` **must** have an `api` property.  
 The `api` property is used to configure the function behaviour, as described below.
 
