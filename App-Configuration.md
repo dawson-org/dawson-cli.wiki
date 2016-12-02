@@ -1,7 +1,9 @@
 **Version: v0.6.4**  
 
-`package.json`
-==============
+App Configuration
+=================
+
+You can configure your app's in your `package.json` as described in this page.
 
 ```js
 "name": "app-name", // required and unique in an AWS Account
