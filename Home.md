@@ -13,7 +13,5 @@ You can use `dawson` to build and deploy backend code and infrastructure for **s
 * [Troubleshooting](./Throubleshooting)
 
 #### Documentation
-* [Introduction](#introduction)
-* [Architecture](#architecture)
 * [API Documentation](./Documentation)
 
