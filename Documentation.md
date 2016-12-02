@@ -5,6 +5,6 @@
 * Functions
   * [Function Definition](./Function-Definition)
   * [Function Configuration](./Function-Configuration)
-  * [Function Signature](./Function-Parameters)
+  * [Function Signature](./Function-Parameters) (parameters)
 * Advanced Topics
   * [Adding custom resources](./Adding-custom-resources)
