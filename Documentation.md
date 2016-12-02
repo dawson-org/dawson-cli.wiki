@@ -1,7 +1,7 @@
 **Version: v0.6.2**  
 
 ## Table of Contents
-* [App Configuration](./PACKAGEJSON-FIELDS.md) (`package.json`)
+* [App Configuration](./App-Configuration) (`package.json`)
 * Functions
   * [Function Definition](./Function-Definition)
   * [Function Configuration](./Function-Configuration)
