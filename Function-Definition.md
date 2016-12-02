@@ -42,7 +42,7 @@ See the `redirects` property in the [Function Configuration Reference](./Functio
 - [Returning JSON](#returning-json)
 - [Using async/await](#using-asyncawait)
 
-## Basic function
+### Basic function
 
 ```js
 export function index (params) {
@@ -54,7 +54,7 @@ index.api = {
 }
 ```
 
-## Async function
+### Async function
 
 ```js
 export function fetchAsync (params) {
@@ -68,7 +68,7 @@ fetchAsync.api = {
 }
 ```
 
-## Returning JSON
+### Returning JSON
 
 ```js
 export function fetchMe (params) {
@@ -82,7 +82,7 @@ fetchMe.api = {
 }
 ```
 
-## Creating an Event Handler Function
+### Creating an Event Handler Function
 
 ```js
 export async function handlerEvent (event) {
@@ -96,7 +96,7 @@ handlerEvent.api = {
 ```
 
 
-## Using async/await
+### Using async/await
 
 ```js
 export async function listProjects(event) {
