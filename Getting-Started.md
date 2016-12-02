@@ -35,6 +35,7 @@ Create a `package.json` and set, at least, the `name` field.
   "name": "hello-world-api"
 }
 ```
+For configuration details, see: [App Configuration](./App-Configuration) 
 
 ### 2. Code
 
@@ -52,7 +53,7 @@ index.api = {
   path: 'hello' // no leading slash
 };
 ```
-
+For details about function code, see: [Function Definition](./Function-Definition)
 
 ### 3. Deploy
 
