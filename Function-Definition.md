@@ -90,6 +90,3 @@ listProjects.api = {
   }],
 };
 ```
-
-For `api` property reference, see [Function property reference](#function-property-reference).
-For function params reference, see [Lambda parameters reference](#lambda parameters-reference).
