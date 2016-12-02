@@ -57,7 +57,7 @@ For details about function code, see: [Function Definition](./Function-Definitio
 
 ### 3. Deploy
 
-Export ```AWS_ACCESS_KEY_ID```, ```AWS_SECRET_ACCESS_KEY``` (or `AWS_PROFILE`) and ```AWS_REGION``` (see [CLI docs](/docs/CLI.md)), then, from your project root:
+Export ```AWS_ACCESS_KEY_ID```, ```AWS_SECRET_ACCESS_KEY``` (or `AWS_PROFILE`) and ```AWS_REGION```, then, from your project root:
 
 ```bash
 $ dawson deploy
@@ -66,6 +66,8 @@ $ dawson deploy
 
 After invoking your functions, you can inspect the execution logs using `$ dawson log -f index`.
 You must allow a couple of minutes after the first execution, to allow the Log Group to be created.
+
+For details, see: [CLI Reference](./CLI-Reference), [User Permissions](./CLI-Reference#user-permissions)
 
 ### 4. Enjoy!
 ![indexFunction](http://i.imgur.com/fJd3rHC.png)
