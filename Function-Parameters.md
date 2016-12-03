@@ -3,9 +3,14 @@
 
 # Lambda function signature
 
-Your function should have this signature: `function (event, context) {}`
+You define functions like this: 
+```js
+export [async] function (event, context) {
+  // ...
+}
+```
 
-* `event` will be an object with the following properties:
+* If you have specified a `path` for your function, the `event` parameter will be an object with the following properties:
 
 ```js
 {
@@ -29,9 +34,10 @@ Your function should have this signature: `function (event, context) {}`
   }
 }
 ```
+* If you **have not specified** a `path` for your function, the `event` parameter will be exactly the event object that the Lambda receives from other AWS services. If you need to access template Outputs, you can call `describeOutputs()` which is declared by dawson in the index file and returns a Promise which resolves to an Object (OutputKey -> OutputValue).
+* `context` is Lambda's context  
+  (*DO NOT call context.done, context.fail or context.succeed*)
 
-* `context` is Lambda's context, untouched
-* If `api.noWrap` is `true` in function's configuration, there will be a third param: [`callback`](https://docs.aws.amazon.com/lambda/latest/dg/nodejs-prog-model-handler.html#nodejs-prog-model-handler-callback) as you would expect in a vanilla *lambda* function.
 
 
 #### Whitelisted headers
