@@ -34,7 +34,7 @@ export [async] function (event, context) {
   }
 }
 ```
-* If you **have not specified** a `path` for your function, the `event` parameter will be exactly the event object that the Lambda receives from other AWS services. If you need to access template Outputs, you can call `describeOutputs()` which is declared by dawson in the index file and returns a Promise which resolves to an Object (OutputKey -> OutputValue).
+* If you **have not specified** a `path` for your function, the `event` parameter will be exactly the event object that the Lambda receives from other AWS services. If you need to access template Outputs, you can call [`describeOutputs()`](https://github.com/dawson-org/dawson-cli/blob/1ee399bad1c2346f4973d9e9960505cf5cb67567/src/libs/createIndex.js#L65) which is declared by dawson in the index file and returns a Promise which resolves to an Object (OutputKey -> OutputValue).
 * `context` is Lambda's context  
   (*DO NOT call context.done, context.fail or context.succeed*)
 
