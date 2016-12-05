@@ -1,4 +1,4 @@
-**Version: v0.6.2**  
+**Version: v0.7.0**  
 
 
 Each function exported by the top-level `api.js` **must** have an `api` property.  
