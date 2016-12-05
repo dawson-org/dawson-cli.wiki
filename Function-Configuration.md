@@ -11,7 +11,6 @@ export function foo () {
 foo.api = {
   path: 'message/{messageId}', // required
   authorizer: myAuthorizerFunction
-  isEventHandler: false,
   method: 'GET',
   noWrap: false,
   policyStatements: [{
