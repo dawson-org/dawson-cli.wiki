@@ -12,7 +12,6 @@ foo.api = {
   path: 'message/{messageId}', // required
   authorizer: myAuthorizerFunction
   method: 'GET',
-  noWrap: false,
   policyStatements: [{
     Effect: "Allow",
     Action: ["dynamodb:Query", "dynamodb:GetItem"],
