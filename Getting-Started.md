@@ -52,7 +52,14 @@ index.api = {
 
 ### 3. Deploy
 
-> **If you do not have AWS credentials:** create an [Amazon Web Services account](https://console.aws.amazon.com), go to *Identity & Access Management* and create a new *User* with an *Administrator Access Policy*. Once you've created the user take note of the Access Key ID and Secret Access Key that are displayed. Check out this [AWS Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for more info.  
+> **If you don't have an AWS Account:**
+>  1. create an [Amazon Web Services Account](https://console.aws.amazon.com)
+>  1. go to *Identity & Access Management*
+>  1. create a new *User* with an *Administrator Access Policy*
+>  1. once you've created the user take note of the Access Key ID and Secret Access Key that are displayed
+>  *Check out this [AWS Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for more info.*  
+
+Point an AWS Region in which you want to deploy to; there's no default Region set. You may use `us-east-1` if you're located in the US or `eu-west-1` if you're located in EU. You need to choose a region in which [AWS Lambda and Amazon API Gateway are supported](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/).
 
 Export the required shell variables: ```AWS_ACCESS_KEY_ID```, ```AWS_SECRET_ACCESS_KEY``` (or `AWS_PROFILE`) and ```AWS_REGION```, then, from your project root:
 
@@ -61,12 +68,11 @@ $ dawson deploy
 ```
 *Since dawson, by default, deploys a CloudFront Distribution, the first deployment will take approximately 20 minutes.*
 
+The deploy command ends with an HTTPS URL you can immediately visit to run your app. For example, by appending `/hello` to the end, you are invoking the `index` function written before. 
+
 After invoking your functions, you can inspect the execution logs using `$ dawson log -f index`.
 You must allow a couple of minutes after the first execution, to allow the Log Group to be created.
 
-> For details, see: [CLI Reference](./CLI-Reference), [User Permissions](./CLI-Reference#user-permissions)
+> For details check out the [CLI Reference](./CLI-Reference).
 
-### 4. Enjoy!
-![indexFunction](http://i.imgur.com/fJd3rHC.png)
-
-Now, learn more from `$ dawson --help` and the [Documentation](./README.md).
+Now, learn more from `$ dawson --help` and read the [Documentation](./README.md).
