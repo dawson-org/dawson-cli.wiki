@@ -48,7 +48,7 @@ index.api = {
 };
 ```
 
-> For details about function code, see: [Function Definition](./Function-Definition)
+> Complete function definition reference: [Function Definition](./Function-Definition)
 
 ### 3. Deploy
 
