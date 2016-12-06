@@ -1,8 +1,16 @@
-**Version: v0.6.2**  
+**Version: v0.7.1**  
 
 ## Usage
 
-### 0. Install
+### 0. Setup
+
+**Create a `package.json`**  
+```json
+{
+  "name": "helloWorld"
+}
+```
+> You can also run `npm init`. Full configuration reference can be found in the [App Configuration](./App-Configuration) Reference
 
 **Install the dependencies**  
 ```bash
@@ -21,21 +29,9 @@ $ npm install --save-dev babel-register babel-cli babel-preset-env
 
 > More details about the required dependencies can be found [here](./npm-Dependencies).
 
-### 1. Configuration
-Create a `package.json` and set, at least, the `name` field.
-```json
-{
-  "name": "hello-world-api"
-}
-```
+### 1. Code
 
-> For configuration details, see: [App Configuration](./App-Configuration) 
-
-### 2. Code
-
-Create an ```api.js``` file and export the functions to deploy.  
-Each function *must* have an ```api``` property with at least a ```path```.  
-*That's it!*
+Create an ```api.js``` file and `export` the functions you want to deploy. Each function *must* have an ```api``` property with at least a ```path```. That's all!
 
 ```javascript
 // the path "/hello" will display the string "You are awesome"
@@ -50,7 +46,7 @@ index.api = {
 
 > Complete function definition reference: [Function Definition](./Function-Definition)
 
-### 3. Deploy
+### 2. Deploy
 
 > **If you don't have an AWS Account:**
 >  1. create an [Amazon Web Services Account](https://console.aws.amazon.com)
@@ -68,6 +64,7 @@ $ dawson deploy
 ```
 *Since dawson, by default, deploys a CloudFront Distribution, the first deployment will take approximately 20 minutes.*
 
+You may need additional dependencies (e.g. `yarn`): `dawson` will display descriptive error messages with further instructions.
 The deploy command ends with an HTTPS URL you can immediately visit to run your app. For example, by appending `/hello` to the end, you are invoking the `index` function written before. 
 
 After invoking your functions, you can inspect the execution logs using `$ dawson log -f index`.
