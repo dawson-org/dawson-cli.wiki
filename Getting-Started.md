@@ -4,31 +4,23 @@
 
 ### 0. Install
 
-```
+**Install the dependencies**  
+```bash
 $ npm install -g dawson
+$ npm install --save babel-polyfill
+$ npm install --save-dev babel-register babel-cli babel-preset-env
 ```
 
-#### Required `dependencies`
-* `babel-polyfill`
-
-#### Required `devDependencies`
-* `babel-register`
-* `babel-cli`
-* `babel-plugin-transform-runtime`
-
-Additionally, you need a `.babelrc` file, with at least the `transform-runtime` plugin:
-
-```json
+**Create a `.babelrc`**  
+```js
 {
-  "plugins": [
-    "transform-runtime"
-  ],
-  "presets": [
-    "es2017",
-    "es2015"
-  ]
+  "presets": [["env", { "node": 4 }]],
+  "plugins": [] // add any plugin that you may require
 }
 ```
+
+> More details about the required dependencies can be found [here](./npm-Dependencies).
+
 ### 1. Configuration
 Create a `package.json` and set, at least, the `name` field.
 ```json
@@ -36,7 +28,8 @@ Create a `package.json` and set, at least, the `name` field.
   "name": "hello-world-api"
 }
 ```
-For configuration details, see: [App Configuration](./App-Configuration) 
+
+> For configuration details, see: [App Configuration](./App-Configuration) 
 
 ### 2. Code
 
@@ -54,11 +47,14 @@ index.api = {
   path: 'hello' // no leading slash
 };
 ```
-For details about function code, see: [Function Definition](./Function-Definition)
+
+> For details about function code, see: [Function Definition](./Function-Definition)
 
 ### 3. Deploy
 
-Export ```AWS_ACCESS_KEY_ID```, ```AWS_SECRET_ACCESS_KEY``` (or `AWS_PROFILE`) and ```AWS_REGION```, then, from your project root:
+> **If you do not have AWS credentials:** create an [Amazon Web Services account](https://console.aws.amazon.com), go to *Identity & Access Management* and create a new *User* with an *Administrator Access Policy*. Once you've created the user take note of the Access Key ID and Secret Access Key that are displayed. Check out this [AWS Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for more info.  
+
+Export the required shell variables: ```AWS_ACCESS_KEY_ID```, ```AWS_SECRET_ACCESS_KEY``` (or `AWS_PROFILE`) and ```AWS_REGION```, then, from your project root:
 
 ```bash
 $ dawson deploy
@@ -68,7 +64,7 @@ $ dawson deploy
 After invoking your functions, you can inspect the execution logs using `$ dawson log -f index`.
 You must allow a couple of minutes after the first execution, to allow the Log Group to be created.
 
-For details, see: [CLI Reference](./CLI-Reference), [User Permissions](./CLI-Reference#user-permissions)
+> For details, see: [CLI Reference](./CLI-Reference), [User Permissions](./CLI-Reference#user-permissions)
 
 ### 4. Enjoy!
 ![indexFunction](http://i.imgur.com/fJd3rHC.png)
