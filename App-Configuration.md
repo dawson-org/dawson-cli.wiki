@@ -40,7 +40,7 @@ Optionally, you can define a `dawson` property, as an object with the following 
   ```
   * If `false`, no CloudFront Distribution will be created for that stage.  
   * If `"string"` (a valid domain name), a CloudFront Distribution will be created and `"string"` will be set as an [Alias (CNAME)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html). The Alias that you specify must be globally unique in AWS. If the CNAME specified here is already in use, the deployment will fail.
-  * If `true` (the predefined behaviour for stages not specified here), a CloudFront Distribution will be created, without any Alias (CNAME).  
+  * If `true` (this is the predefined behaviour for stages not specified here), a CloudFront Distribution will be created, without any Alias (CNAME).  
 
 
 * **route53** (object: string -> string, defaults to `{}`): an object which maps app stages to Route53 Hosted Zone IDs, e.g.:
