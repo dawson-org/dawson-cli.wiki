@@ -1,4 +1,20 @@
 
+## Copy & paste snippets
+
+```bash
+yarn add babel-polyfill # or "npm install --save" 
+yarn add babel-register babel-cli babel-preset-env --dev # or "npm install --save-dev"
+```
+```js
+// .babelrc
+{
+  "presets": [["env", { "node": 4 }]],
+  "plugins": [] // add any plugin that you may require
+}
+```
+
+## Details
+
 Before any dawson command will successfully run you need to install the following babel dependencies and to create an appropriate `.babelrc` file.
 
 ### Required `dependencies`
@@ -14,16 +30,3 @@ Before any dawson command will successfully run you need to install the followin
   used by babel to transpile the code for NodeJS 4.3 (deploy and dev commands)
 
 Additionally, you need a `.babelrc` file, with at least the `env` preset, targeting node v4.
-
-## Copy & paste snippets
-
-```bash
-yarn add babel-polyfill # or "npm install --save" 
-yarn add babel-register babel-cli babel-preset-env --dev # or "npm install --save-dev"
-```
-```js
-{
-  "presets": [["env", { "node": 4 }]],
-  "plugins": [] // add any plugin that you may require
-}
-```
