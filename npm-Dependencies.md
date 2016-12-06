@@ -1,0 +1,27 @@
+
+Before any dawson command will successfully run you need to install the following babel dependencies and to create an appropriate `.babelrc` file.
+
+### Required `dependencies`
+* [`babel-polyfill`](https://babeljs.io/docs/usage/polyfill/)
+  required at runtime to use ES2016 and ES2017 features (Array.prototype.includes, ...)
+
+### Required `devDependencies`
+* `babel-register`
+  used by the dawson CLI to import your configuration files
+* `babel-cli`
+  used by the compile process to build the deployment package
+* [`babel-preset-env`](https://github.com/babel/babel-preset-env)
+  used by babel to transpile the code for NodeJS 4.3 (deploy and dev commands)
+
+Additionally, you need a `.babelrc` file, with at least the `env` preset, targeting node v4.
+
+```bash
+yarn add babel-polyfill # or "npm install --save" 
+yarn add babel-register babel-cli babel-preset-env --dev # or "npm install --save-dev"
+```
+```js
+{
+  "presets": [["env", { "node": 4 }]],
+  "plugins": [] // add any plugin that you may require
+}
+```
