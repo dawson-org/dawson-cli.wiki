@@ -17,11 +17,11 @@ yarn add babel-register babel-cli babel-preset-env --dev # or "npm install --sav
 
 Before any dawson command will successfully run you need to install the following babel dependencies and to create an appropriate `.babelrc` file.
 
-### Required `dependencies`
+**Required `dependencies`**
 * [`babel-polyfill`](https://babeljs.io/docs/usage/polyfill/)
   required at runtime to use ES2016 and ES2017 features (Array.prototype.includes and [others](https://github.com/zloirock/core-js))
 
-### Required `devDependencies`
+**Required `devDependencies`**
 * `babel-register`
   used by the dawson CLI to import your configuration files (all commands)
 * `babel-cli`
