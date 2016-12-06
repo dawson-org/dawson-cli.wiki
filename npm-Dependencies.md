@@ -2,6 +2,7 @@
 ## Copy & paste snippets
 
 ```bash
+npm install -g yarn
 yarn add babel-polyfill # or "npm install --save" 
 yarn add babel-register babel-cli babel-preset-env --dev # or "npm install --save-dev"
 ```
@@ -28,8 +29,8 @@ Before any dawson command will successfully run you need to install the followin
   used by the compile process to build the deployment package (deploy and dev commands)
 * [`babel-preset-env`](https://github.com/babel/babel-preset-env)
   used by babel to transpile the code for NodeJS 4.3 (deploy and dev commands)
+* [`yarn`](https://yarnpkg.com) (as a **global** or local dependency) is used to install your dependencies during the build process
 
 **Babel configuration**  
 You need to create a `.babelrc` file with at least the `env` preset targeting node v4.  
 Babel configuration via `package.json` is not supported yet (a PR is welcome).
-
