@@ -29,5 +29,7 @@ Before any dawson command will successfully run you need to install the followin
 * [`babel-preset-env`](https://github.com/babel/babel-preset-env)
   used by babel to transpile the code for NodeJS 4.3 (deploy and dev commands)
 
-**Babel configuration**
-You need to create a `.babelrc` file with at least the `env` preset targeting node v4.
+**Babel configuration**  
+You need to create a `.babelrc` file with at least the `env` preset targeting node v4.  
+Babel configuration via `package.json` is not supported yet (a PR is welcome).
+
