@@ -6,21 +6,23 @@ App Configuration
 You can configure your app using the `package.json` file as described in this page.
 
 ```js
-"name": "app-name", // required and unique in an AWS Account
-"dependencies": { /* ... */ },
-"devDependencies": { /* ... */ },
-"dawson": {
-  "ignore": [
-    "frontend"
-  ],
-  "route53": {
-    "default": "Z187MLBSXQKXXX"
-  },
-  "cloudfront": {
-    "default": true
-  },
-  "cloudfrontRootOrigin": "api"
-},
+{
+  "name": "app-name", // required and unique in an AWS Account
+  "dependencies": {},
+  "devDependencies": {},
+  "dawson": {
+    "ignore": [
+      "frontend"
+    ],
+    "route53": {
+      "default": "Z187MLBSXQKXXX"
+    },
+    "cloudfront": {
+      "default": true
+    },
+    "cloudfrontRootOrigin": "api"
+  }
+}
 ```
 
 You must set at least the **`name`** field in your `package.json`; this `name` will be used as a prefix for all the `CloudFormation` stacks and must be unique in a given AWS account. It's not possible to change the `name` after you have deployed your app.
