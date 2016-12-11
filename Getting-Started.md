@@ -14,9 +14,8 @@
 
 **Install the dependencies**  
 ```bash
-$ npm install -g dawson
-$ npm install --save babel-polyfill
-$ npm install --save-dev babel-register babel-cli babel-preset-env
+$ npm install -g dawson babel-cli yarn # can be either global or local deps
+$ npm install --save-dev babel-preset-env
 ```
 
 **Create a `.babelrc`**  
@@ -55,11 +54,14 @@ index.api = {
 >  1. once you've created the user take note of the Access Key ID and Secret Access Key that are displayed
 >  *Check out this [AWS Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) for more info.*  
 
-Point an AWS Region in which you want to deploy to; there's no default Region set. You may use `us-east-1` if you're located in the US or `eu-west-1` if you're located in EU. You need to choose a region in which [AWS Lambda and Amazon API Gateway are supported](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/).
+> Point an AWS Region in which you want to deploy to; there's no default Region set. You may use `us-east-1` if you're located in the US or `eu-west-1` if you're located in EU. You need to choose a region in which [AWS Lambda and Amazon API Gateway are supported](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/).
 
 Export the required shell variables: ```AWS_ACCESS_KEY_ID```, ```AWS_SECRET_ACCESS_KEY``` (or `AWS_PROFILE`) and ```AWS_REGION```, then, from your project root:
 
 ```bash
+$ export AWS_ACCESS_KEY_ID=xxx
+$ export AWS_SECRET_ACCESS_KEY=yyy
+$ export AWS_REGION=us-east-1
 $ dawson deploy
 ```
 *Since dawson, by default, deploys a CloudFront Distribution, the first deployment will take approximately 20 minutes.*
