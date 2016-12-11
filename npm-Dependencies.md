@@ -2,7 +2,7 @@
 ## Copy & paste snippets
 
 ```bash
-npm install -g yarn babel-cli
+npm install -g dawson yarn babel-cli
 yarn add --dev babel-preset-env # or "npm install --save-dev babel-preset-env"
 ```
 ```js
