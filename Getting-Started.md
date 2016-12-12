@@ -21,7 +21,7 @@ $ npm install --save-dev babel-preset-env
 **Create a `.babelrc`**  
 ```js
 {
-  "presets": [["env", { "node": 4 }]],
+  "presets": [["env", { "targets": { "node": 4 }}]],
   "plugins": [] // add any plugin that you may require
 }
 ```
