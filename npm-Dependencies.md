@@ -38,6 +38,6 @@ Babel configuration via `package.json` is not supported yet (a PR is welcome).
 
 ```js
 {
-  "presets": [["env", { "node": 4 }]]
+  "presets": [["env", { "targets": { "node": 4 } }]]
 }
 ```
