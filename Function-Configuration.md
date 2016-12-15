@@ -1,4 +1,4 @@
-**Version: v0.7.0**  
+**Version: v0.7.1**  
 
 
 Each function exported by the top-level `api.js` **must** have an `api` property.  
@@ -46,7 +46,7 @@ The Content-Type header to set in API Gateway's response. Valid values includes:
 **Required**: no | **Type**: `function` | **Default**: `undefined`  
 **Use for**: API Gateway Custom Authorizer
 
-A function to use as [API Gateway Custom Authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/use-custom-authorizer.html) for this endpoint. The authorizer function must be exported from `api.js` and its `isEventHandler` property must be set to `true`. Function's signature and return values matches the [AWS Documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/use-custom-authorizer.html).
+A function to use as [API Gateway Custom Authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/use-custom-authorizer.html) for this endpoint. The authorizer function must be exported from `api.js` and its `path` property must be set to `false`. Function's signature and return values matches the [AWS Documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/use-custom-authorizer.html).
 
 ### `policyStatements`
 **Required**: no | **Type**: `list of maps` | **Default**: `[]`  
